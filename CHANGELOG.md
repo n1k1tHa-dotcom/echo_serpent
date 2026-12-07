@@ -6,6 +6,12 @@ Notable changes to Echo Serpent. Entries follow
 
 ## [Unreleased]
 
+### Added
+
+- Pause screen summary of score, length, level and elapsed time.
+- Social share metadata and a 1392×752 share card (`public/og.jpg`).
+- CI workflow running the typecheck, the rules-engine tests and the build.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
