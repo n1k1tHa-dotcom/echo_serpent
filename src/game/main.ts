@@ -250,6 +250,31 @@ function resetHud(): void {
   for (const chip of effectChips.values()) chip.hidden = true
 }
 
+function statGrid(target: HTMLElement, rows: [string, string][]): void {
+  target.replaceChildren(
+    ...rows.map(([label, value]) => {
+      const cell = document.createElement('div')
+      const strong = document.createElement('strong')
+      const span = document.createElement('span')
+      strong.textContent = value
+      span.textContent = label
+      cell.append(strong, span)
+      return cell
+    }),
+  )
+}
+
+function renderPauseStats(): void {
+  if (!game) return
+  const g = game
+  statGrid($('#pause-stats'), [
+    ['Score', g.score.toLocaleString()],
+    ['Length', String(g.snake.length)],
+    ['Level', String(g.level)],
+    ['Time', formatTime(g.elapsed)],
+  ])
+}
+
 function start(next: Mode): void {
   mode = next
   save('echo.mode', next)
@@ -302,17 +327,7 @@ function endRun(reason: DeathReason): void {
     ['Ghosts cut', String(g.stats.ghostsCleared)],
     ['Time', formatTime(g.elapsed)],
   ]
-  $('#final-stats').replaceChildren(
-    ...rows.map(([label, value]) => {
-      const cell = document.createElement('div')
-      const strong = document.createElement('strong')
-      const span = document.createElement('span')
-      strong.textContent = value
-      span.textContent = label
-      cell.append(strong, span)
-      return cell
-    }),
-  )
+  statGrid($('#final-stats'), rows)
   overEl.hidden = false
   renderModes()
   requestAnimationFrame(() => $<HTMLButtonElement>('#again').focus())
@@ -341,7 +356,10 @@ function setPaused(next: boolean): void {
   paused = next
   pauseEl.hidden = !next
   sfx.setMusic(!next && sound)
-  if (next) sfx.click()
+  if (next) {
+    sfx.click()
+    renderPauseStats()
+  }
 }
 
 function handle(events: GameEvent[]): void {

@@ -461,6 +461,11 @@ kbd {
   text-align: center;
 }
 
+.panel.small .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 16px 0 18px;
+}
+
 .logo {
   font-family: 'Space Grotesk Variable', ui-sans-serif, sans-serif;
   font-weight: 700;
