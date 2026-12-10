@@ -4,7 +4,8 @@ A neon snake arcade game in the browser. You are a glowing serpent on a
 synthwave grid: eat light, chain combos, close loops around territory, and
 survive the ghosts of your own past runs.
 
-Play: [`http://127.0.0.1:5197`](http://127.0.0.1:5197) after `bun run dev`.
+**Play: https://n1k1tha-dotcom.github.io/echo_serpent/** — public, HTTPS, built
+and deployed from `main` by GitHub Pages.
 
 ## Modes
 
@@ -46,6 +47,14 @@ bun run dev
 
 Requires Bun 1.3.14 (see `.bun-version`). Vite runs the app at
 `http://127.0.0.1:5197`.
+
+## Publish
+
+Pushing to `main` runs `.github/workflows/pages.yml`. It builds the static site
+with `bun run build:pages` into `dist/pages` and publishes it to GitHub Pages at
+`/echo_serpent/`. `vite.pages.config.ts` sets that base path and leaves out the
+Cloudflare Worker plugin, so only the game ships. Run `bun run build:pages`
+locally to reproduce the deployed bundle in `dist/pages`.
 
 ## Verify
 
